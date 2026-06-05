@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🦁 BẢO LION TRADER
+# 🦁 QUOC BAO LABS
 ### AI-Powered Multi-Agent Crypto Trading Dashboard
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://python.org)
@@ -26,7 +26,7 @@ Unlike black-box trading bots, this system shows you *exactly* which agents are 
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                 BẢO LION TRADER                      │
+│                 quoc bao labs                      │
 │                                                     │
 │  📊 Analyst Team      🔬 Research Team               │
 │  ├─ Fundamentals      ├─ Bull Researcher             │
