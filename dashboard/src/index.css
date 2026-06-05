@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0a0e1a;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0f1628; }
+::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes walk-right {
+  0% { left: -100px; }
+  100% { left: calc(100% + 100px); }
+}
+
+@keyframes walk-left {
+  0% { right: -100px; }
+  100% { right: calc(100% + 100px); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0px); }
+  25% { transform: translateY(-2px); }
+  75% { transform: translateY(-1px); }
+}
+
+@keyframes leg-swing-l {
+  0%, 100% { transform-origin: top center; transform: rotate(-25deg); }
+  50% { transform-origin: top center; transform: rotate(25deg); }
+}
+
+@keyframes leg-swing-r {
+  0%, 100% { transform-origin: top center; transform: rotate(25deg); }
+  50% { transform-origin: top center; transform: rotate(-25deg); }
+}
+
+@keyframes arm-swing-l {
+  0%, 100% { transform-origin: top center; transform: rotate(20deg); }
+  50% { transform-origin: top center; transform: rotate(-20deg); }
+}
+
+@keyframes arm-swing-r {
+  0%, 100% { transform-origin: top center; transform: rotate(-20deg); }
+  50% { transform-origin: top center; transform: rotate(20deg); }
+}
+
+@keyframes think-pop {
+  0% { opacity: 0; transform: scale(0.5); }
+  15% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+}
+
+@keyframes number-flip {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scan {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+.ticker-content { animation: ticker-scroll 40s linear infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.4s ease-out forwards; }
+.animate-slide-in { animation: slide-in 0.3s ease-out forwards; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  70% { box-shadow: 0 0 0 6px currentColor; opacity: 0; }
+  100% { box-shadow: 0 0 0 0 currentColor; opacity: 0; }
+}
+
+@keyframes shimmer-text {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow-flicker {
+  0%, 100% { text-shadow: 0 0 8px #0ea5e9, 0 0 20px #8b5cf6, 0 0 40px #0ea5e9; }
+  25%       { text-shadow: 0 0 12px #f59e0b, 0 0 30px #ec4899, 0 0 55px #f59e0b; }
+  50%       { text-shadow: 0 0 10px #10b981, 0 0 24px #0ea5e9, 0 0 48px #10b981; }
+  75%       { text-shadow: 0 0 14px #a78bfa, 0 0 32px #06b6d4, 0 0 60px #a78bfa; }
+}
+
+@keyframes sparkle-float {
+  0%   { transform: translateY(0)  scale(1)   rotate(0deg);   opacity: 1; }
+  50%  { transform: translateY(-8px) scale(1.3) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(0)  scale(1)   rotate(360deg); opacity: 1; }
+}
+
+@keyframes logo-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(14,165,233,0.5), 0 0 25px rgba(139,92,246,0.3); }
+  50%       { box-shadow: 0 0 20px rgba(14,165,233,0.9), 0 0 50px rgba(139,92,246,0.6), 0 0 80px rgba(16,185,129,0.3); }
+}
+
+.company-name {
+  background: linear-gradient(
+    90deg,
+    #0ea5e9 0%,
+    #8b5cf6 15%,
+    #f59e0b 30%,
+    #10b981 45%,
+    #ec4899 60%,
+    #06b6d4 75%,
+    #a78bfa 85%,
+    #0ea5e9 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 3s linear infinite, glow-flicker 4s ease-in-out infinite;
+}
+
+.company-subtitle {
+  background: linear-gradient(90deg, #64748b 0%, #94a3b8 50%, #64748b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 5s linear infinite;
+}
